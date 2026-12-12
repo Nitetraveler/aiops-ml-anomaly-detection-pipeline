@@ -1,0 +1,81 @@
+[NbConvertApp] Converting notebook notebooks/report.ipynb to notebook
+[NbConvertApp] Writing 236623 bytes to /home/ubuntu/aiops-lab/metricsad-project/private/raw-evidence/report.executed.ipynb
+[NbConvertApp] Converting notebook private/raw-evidence/report.executed.ipynb to html
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/nbconvert/__main__.py", line 5, in <module>
+    main()
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/jupyter_core/application.py", line 284, in launch_instance
+    super().launch_instance(argv=argv, **kwargs)
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/traitlets/config/application.py", line 1080, in launch_instance
+    app.start()
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/nbconvert/nbconvertapp.py", line 420, in start
+    self.convert_notebooks()
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/nbconvert/nbconvertapp.py", line 597, in convert_notebooks
+    self.convert_single_notebook(notebook_filename)
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/nbconvert/nbconvertapp.py", line 563, in convert_single_notebook
+    output, resources = self.export_single_notebook(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/nbconvert/nbconvertapp.py", line 487, in export_single_notebook
+    output, resources = self.exporter.from_filename(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/nbconvert/exporters/templateexporter.py", line 386, in from_filename
+    return super().from_filename(filename, resources, **kw)  # type:ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/nbconvert/exporters/exporter.py", line 201, in from_filename
+    return self.from_file(f, resources=resources, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/nbconvert/exporters/templateexporter.py", line 392, in from_file
+    return super().from_file(file_stream, resources, **kw)  # type:ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/nbconvert/exporters/exporter.py", line 220, in from_file
+    return self.from_notebook_node(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/nbconvert/exporters/html.py", line 268, in from_notebook_node
+    html, resources = super().from_notebook_node(nb, resources, **kw)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/nbconvert/exporters/templateexporter.py", line 424, in from_notebook_node
+    output = self.template.render(nb=nb_copy, resources=resources)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/share/jupyter/nbconvert/templates/lab/index.html.j2", line 4, in top-level template code
+    {% from 'jupyter_widgets.html.j2' import jupyter_widgets %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/share/jupyter/nbconvert/templates/lab/base.html.j2", line 3, in top-level template code
+    {% from 'cell_id_anchor.j2' import cell_id_anchor %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/share/jupyter/nbconvert/templates/base/display_priority.j2", line 1, in top-level template code
+    {%- extends 'base/null.j2' -%}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/share/jupyter/nbconvert/templates/base/null.j2", line 26, in top-level template code
+    {%- block body -%}
+    ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/share/jupyter/nbconvert/templates/base/null.j2", line 29, in block 'body'
+    {%- block body_loop -%}
+^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/share/jupyter/nbconvert/templates/base/null.j2", line 31, in block 'body_loop'
+    {%- block any_cell scoped -%}
+^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/share/jupyter/nbconvert/templates/base/null.j2", line 87, in block 'any_cell'
+    {%- block markdowncell scoped-%} {%- endblock markdowncell -%}
+^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/share/jupyter/nbconvert/templates/lab/base.html.j2", line 109, in block 'markdowncell'
+    {%- set html_value=cell.source  | markdown2html | strip_files_prefix -%}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/nbconvert/exporters/html.py", line 243, in markdown2html
+    return MarkdownWithMath(renderer=renderer).render(source)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/nbconvert/filters/markdown_mistune.py", line 471, in __init__
+    block = MathBlockParser()
+            ^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/aiops-lab/metricsad-project/.venv/lib/python3.12/site-packages/mistune/block_parser.py", line 108, in __init__
+    self._methods = {name: getattr(self, "parse_" + name) for name in self.SPECIFICATION}
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'MathBlockParser' object has no attribute 'parse_axt_heading'. Did you mean: 'parse_atx_heading'?
+[NbConvertApp] Converting notebook notebooks/report.ipynb to html
+[NbConvertApp] WARNING | Alternative text is missing on 2 image(s).
+[NbConvertApp] Writing 507804 bytes to /home/ubuntu/aiops-lab/metricsad-project/reports/report.html

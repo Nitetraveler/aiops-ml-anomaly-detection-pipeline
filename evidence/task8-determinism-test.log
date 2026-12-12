@@ -1,0 +1,18 @@
+========== ORIGINAL MODEL CONFIGURATION ==========
+Trees: 300
+Original n_jobs: 2
+
+========== SINGLE-THREADED PREDICTION ==========
+Inference n_jobs: 1
+Run 1: 12096 scores, 309 alerts
+Run 2: 12096 scores, 309 alerts
+Run 3: 12096 scores, 309 alerts
+
+========== VERIFY EXACT REPEATED PREDICTIONS ==========
+PASS: Run 1 and run 2 exactly identical
+PASS: Run 1 and run 3 exactly identical
+Maximum difference from original: 2.220446049250313e-16
+PASS: All 12096 classifications unchanged
+PASS: All 309 alerts preserved
+PASS: Three single-threaded runs exactly identical
+DETERMINISTIC INFERENCE ACCEPTANCE: PASS

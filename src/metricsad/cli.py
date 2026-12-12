@@ -127,6 +127,12 @@ def main(argv=None):
     # Load only trusted, locally generated joblib artifacts.
     pipe = joblib.load(a.model)
 
+    # Deterministic RandomForest inference avoids changes
+    # in floating-point accumulation order across threads.
+    # This changes only the in-memory inference configuration.
+    if "n_jobs" in pipe[-1].get_params(deep=False):
+        pipe[-1].set_params(n_jobs=1)
+
     X = df.drop(columns=["label"], errors="ignore")
 
     scores = pipe.predict_proba(X)[:, 1]

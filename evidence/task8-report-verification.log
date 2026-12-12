@@ -1,0 +1,17 @@
+PASS: Executed Python cell 1
+PASS: Executed Python cell 2
+PASS: Executed Python cell 3
+PASS: Executed Python cell 4
+PASS: Precision-recall plot embedded
+PASS: Server timeline plot embedded
+PASS: Report contains autoencoder
+PASS: Report contains isolation_forest
+PASS: Report contains random_forest_tuned
+PASS: Author attribution
+HTML report size: 507811
+
+========== ACTUAL MODEL COMPARISON ==========
+autoencoder Precision=0.566176 Recall=0.407407 F1=0.473846 ROC-AUC=0.974011 AP=0.487558
+isolation_forest Precision=0.495495 Recall=0.582011 F1=0.535280 ROC-AUC=0.952706 AP=0.539449
+random_forest_tuned Precision=1.000000 Recall=0.936508 F1=0.967213 ROC-AUC=0.999584 AP=0.993752
+NOTEBOOK REPORT ACCEPTANCE: PASS

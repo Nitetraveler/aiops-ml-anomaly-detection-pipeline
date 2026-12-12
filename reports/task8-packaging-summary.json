@@ -1,0 +1,26 @@
+{
+  "author": "Tariq Hussain",
+  "package": "metricsad",
+  "version": "0.1.0",
+  "notebook_cells": 5,
+  "executed_code_cells": 4,
+  "embedded_plots": 2,
+  "html_report_bytes": 507811,
+  "wheel_bytes": 7277,
+  "independent_installation": true,
+  "prediction_parity_rows": 12096,
+  "prediction_parity": "exact",
+  "reproduced_alerts": 309,
+  "inference_jobs": 1,
+  "training_jobs": 2,
+  "original_tests_passed": 13,
+  "nbconvert": "7.16.4",
+  "mistune": "3.0.2",
+  "resolved_incidents": [
+    "PKG-005",
+    "PKG-006",
+    "PKG-007"
+  ],
+  "temporary_environment_removed": true,
+  "acceptance": "PASS"
+}

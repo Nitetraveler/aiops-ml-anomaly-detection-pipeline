@@ -600,3 +600,188 @@ The original notes match the preceding Git revision.
 All Task 3 and Task 7 checksums pass.
 
 Status: Verified planned change.
+
+## PKG-005: Parallel Floating-Point Prediction Differences
+
+Classification: Unexpected reproducibility failure.
+
+Original laboratory source:
+Task 3 model configuration, Task 5 scoring,
+Task 8 Step 4 exact-score comparison.
+
+Responsible operations:
+    RandomForestClassifier(..., n_jobs=2)
+    pipe.predict_proba(X)[:, 1]
+    cmp <(cut -d, -f9- original.csv) <(cut -d, -f9- wheel.csv)
+
+Observed error:
+    /dev/fd/63 /dev/fd/62 differ: byte 313, line 14
+
+Observed exit code: 1.
+
+Diagnostic results:
+- Original versus wheel run 1: 182 score differences.
+- Original versus wheel run 2: 358 score differences.
+- Wheel run 1 versus run 2: 248 score differences.
+- Maximum absolute difference: 3.3306690738754696e-16.
+- Binary classification differences: zero.
+- Four-decimal score differences: zero.
+- All runs generated 309 alerts.
+
+Root cause:
+Parallel floating-point accumulation order introduced
+tiny probability differences exposed by the enhanced
+full-precision scoring implementation.
+
+Correction:
+    pipe[-1].set_params(n_jobs=1)
+
+Only the loaded inference configuration was changed.
+Parallel training and the persisted model were unchanged.
+
+Original Task 5 source and scores were retained privately
+with their original SHA256 digests.
+
+The corrected wheel was rebuilt and independently installed.
+
+Verification:
+- Repeated single-threaded predictions exactly identical.
+- Original laboratory cmp verification passed.
+- All 12096 classifications unchanged.
+- All 309 alerts preserved.
+- All 13 original regression tests passed.
+
+Status: Resolved and verified.
+
+## PKG-006: Mistune and nbconvert Compatibility Failure
+
+Classification: Unexpected transitive dependency failure.
+
+Original laboratory source:
+Task 8, Step 2.
+
+Responsible operation:
+    jupyter nbconvert --to html --execute notebooks/report.ipynb
+
+Observed downstream errors:
+- Missing reports/report.html.
+- Missing notebook acceptance evidence.
+- FileNotFoundError during HTML verification.
+- grep exit code 2.
+- Notebook recovery exit code 1.
+
+Underlying exception:
+    AttributeError: MathBlockParser object has no
+    attribute parse_axt_heading.
+
+Affected library files:
+    nbconvert/filters/markdown_mistune.py
+    mistune/block_parser.py
+
+Confirmed incompatible environment:
+    nbconvert 7.16.4
+    mistune 3.4.0
+
+Root cause:
+Markdown parser API incompatibility between the
+original pinned nbconvert version and the newer
+transitive Mistune dependency.
+
+Correction:
+    python -m pip install --no-deps mistune==3.0.2
+
+The original nbconvert version was preserved.
+The compatibility dependency was pinned in requirements.txt
+and recorded in requirements-lock.txt.
+
+Verification:
+- MathBlockParser initialized successfully.
+- Markdown headings and bold text rendered.
+- Original laboratory HTML export succeeded.
+- All four Python cells executed.
+- Both PNG plots embedded.
+- All three model results present.
+- Author attribution verified.
+- HTML report size: 507811 bytes.
+- Dependency consistency passed.
+- All 13 regression tests passed.
+
+The legacy compatibility pin is specific to this
+laboratory and is not a general production recommendation.
+
+Status: Resolved and verified.
+
+## PKG-007: Wheel Dependency Metadata Verification
+
+Classification: Unexpected additional verification failure.
+
+Affected stage:
+Task 8 corrected wheel verification.
+
+Observed error:
+    AssertionError
+
+Observed verification exit code: 1.
+
+The wheel itself was successfully constructed.
+
+Responsible verification:
+Direct string comparison of dependency metadata.
+
+Correction:
+Parse the wheel Requires-Dist entries using
+packaging.requirements.Requirement and compare
+normalized dependency names and version constraints.
+
+This avoids rejecting equivalent metadata formatting.
+
+All four original runtime dependency pins were retained.
+
+Verification:
+- Wheel source matches project source.
+- All four dependency constraints verified.
+- Both console entry points verified.
+- Independent installation passed.
+- Exact prediction parity passed.
+
+Status: Resolved and verified.
+
+## DOC-005: Headless Notebook Accessibility Warning
+
+Classification: Nonfatal report accessibility limitation.
+
+Observed warning:
+    Alternative text is missing on 2 image(s).
+
+The original notebook embeds both plots using
+IPython.display.Image without descriptive alternative text.
+
+Both images were successfully rendered and independently
+verified. HTML generation completed successfully.
+
+This warning does not affect numerical results or the
+original laboratory acceptance requirements.
+
+Future improvement:
+Provide descriptive alternative text for embedded plots.
+
+Status: Documented nonfatal limitation.
+
+## PKG-008: Independent Wheel Deployment
+
+Classification: Packaging and deployment verification.
+
+The corrected metricsad 0.1.0 wheel was independently
+installed outside the development source directory.
+
+Runtime constraints matched the development environment.
+
+Verification:
+- Package imported from the temporary site-packages.
+- Dependency consistency passed.
+- All 12096 probability values exactly identical.
+- Complete CSV output byte-for-byte identical.
+- All 309 anomaly alerts reproduced.
+- Temporary virtual environment removed.
+
+Status: Verified.

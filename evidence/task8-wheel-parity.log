@@ -1,0 +1,7 @@
+PASS: Original laboratory cmp verification
+PASS: Complete CSV byte-for-byte parity
+PASS: All 12096 rows identical
+PASS: All probability scores identical
+PASS: All binary predictions identical
+PASS: Original 309 alerts reproduced
+CLEAN WHEEL DEPLOYMENT ACCEPTANCE: PASS

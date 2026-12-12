@@ -1,0 +1,56 @@
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools==72.1.0
+* Getting build dependencies for wheel...
+running egg_info
+writing src/metricsad.egg-info/PKG-INFO
+writing dependency_links to src/metricsad.egg-info/dependency_links.txt
+writing entry points to src/metricsad.egg-info/entry_points.txt
+writing requirements to src/metricsad.egg-info/requires.txt
+writing top-level names to src/metricsad.egg-info/top_level.txt
+reading manifest file 'src/metricsad.egg-info/SOURCES.txt'
+writing manifest file 'src/metricsad.egg-info/SOURCES.txt'
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+copying src/metricsad/__init__.py -> build/lib/metricsad
+copying src/metricsad/model.py -> build/lib/metricsad
+copying src/metricsad/data.py -> build/lib/metricsad
+copying src/metricsad/features.py -> build/lib/metricsad
+copying src/metricsad/cli.py -> build/lib/metricsad
+running egg_info
+writing src/metricsad.egg-info/PKG-INFO
+writing dependency_links to src/metricsad.egg-info/dependency_links.txt
+writing entry points to src/metricsad.egg-info/entry_points.txt
+writing requirements to src/metricsad.egg-info/requires.txt
+writing top-level names to src/metricsad.egg-info/top_level.txt
+reading manifest file 'src/metricsad.egg-info/SOURCES.txt'
+writing manifest file 'src/metricsad.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/metricsad
+copying build/lib/metricsad/__init__.py -> build/bdist.linux-x86_64/wheel/metricsad
+copying build/lib/metricsad/model.py -> build/bdist.linux-x86_64/wheel/metricsad
+copying build/lib/metricsad/data.py -> build/bdist.linux-x86_64/wheel/metricsad
+copying build/lib/metricsad/features.py -> build/bdist.linux-x86_64/wheel/metricsad
+copying build/lib/metricsad/cli.py -> build/bdist.linux-x86_64/wheel/metricsad
+running install_egg_info
+Copying src/metricsad.egg-info to build/bdist.linux-x86_64/wheel/metricsad-0.1.0-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/metricsad-0.1.0.dist-info/WHEEL
+creating '/home/ubuntu/aiops-lab/metricsad-project/dist/.tmp-8fz5mvwt/metricsad-0.1.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'metricsad/__init__.py'
+adding 'metricsad/cli.py'
+adding 'metricsad/data.py'
+adding 'metricsad/features.py'
+adding 'metricsad/model.py'
+adding 'metricsad-0.1.0.dist-info/METADATA'
+adding 'metricsad-0.1.0.dist-info/WHEEL'
+adding 'metricsad-0.1.0.dist-info/entry_points.txt'
+adding 'metricsad-0.1.0.dist-info/top_level.txt'
+adding 'metricsad-0.1.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built metricsad-0.1.0-py3-none-any.whl

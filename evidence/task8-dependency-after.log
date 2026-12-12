@@ -1,0 +1,4 @@
+nbconvert: 7.16.4
+mistune: 3.0.2
+PASS: MathBlockParser initialized successfully
+PASS: Original nbconvert version preserved

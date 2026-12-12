@@ -1,0 +1,59 @@
+Operating threshold: 0.4849221645343265
+original rows: 12096 alerts: 309
+wheel_run1 rows: 12096 alerts: 309
+wheel_run2 rows: 12096 alerts: 309
+
+========== COMPARISON ==========
+original versus wheel_run1
+Input rows identical: True
+Textual score differences: 182
+Numerically different scores: 182
+Maximum absolute difference: 2.220446049250313e-16
+Mean absolute difference: 1.802432331887484e-19
+Binary prediction differences: 0
+Differences after rounding to 4 decimals: 0
+Equal within tolerance 1e-12: True
+CSV line 12: 0.3689514517527358 versus 0.36895145175273575 difference: 5.551115123125783e-17
+CSV line 14: 0.008355088436282802 versus 0.0083550884362828 difference: 1.734723475976807e-18
+CSV line 55: 0.10128049856216435 versus 0.10128049856216434 difference: 1.3877787807814457e-17
+CSV line 123: 0.3051527291493441 versus 0.30515272914934416 difference: 5.551115123125783e-17
+CSV line 180: 0.005479078647429246 versus 0.005479078647429245 difference: 8.673617379884035e-19
+
+========== COMPARISON ==========
+original versus wheel_run2
+Input rows identical: True
+Textual score differences: 358
+Numerically different scores: 358
+Maximum absolute difference: 3.3306690738754696e-16
+Mean absolute difference: 2.938263179253251e-19
+Binary prediction differences: 0
+Differences after rounding to 4 decimals: 0
+Equal within tolerance 1e-12: True
+CSV line 12: 0.3689514517527358 versus 0.36895145175273575 difference: 5.551115123125783e-17
+CSV line 14: 0.008355088436282802 versus 0.0083550884362828 difference: 1.734723475976807e-18
+CSV line 57: 0.03280333431194887 versus 0.03280333431194888 difference: 6.938893903907228e-18
+CSV line 63: 0.05387126768104616 versus 0.05387126768104615 difference: 6.938893903907228e-18
+CSV line 108: 0.005781763562563832 versus 0.005781763562563833 difference: 8.673617379884035e-19
+
+========== COMPARISON ==========
+wheel_run1 versus wheel_run2
+Input rows identical: True
+Textual score differences: 248
+Numerically different scores: 248
+Maximum absolute difference: 3.3306690738754696e-16
+Mean absolute difference: 2.504707796621605e-19
+Binary prediction differences: 0
+Differences after rounding to 4 decimals: 0
+Equal within tolerance 1e-12: True
+CSV line 55: 0.10128049856216434 versus 0.10128049856216435 difference: 1.3877787807814457e-17
+CSV line 57: 0.03280333431194887 versus 0.03280333431194888 difference: 6.938893903907228e-18
+CSV line 63: 0.05387126768104616 versus 0.05387126768104615 difference: 6.938893903907228e-18
+CSV line 108: 0.005781763562563832 versus 0.005781763562563833 difference: 8.673617379884035e-19
+CSV line 180: 0.005479078647429245 versus 0.005479078647429246 difference: 8.673617379884035e-19
+
+========== THRESHOLD ROUNDING IMPACT ==========
+original classification changes after rounding: 0
+wheel_run1 classification changes after rounding: 0
+wheel_run2 classification changes after rounding: 0
+
+DIAGNOSTIC ANALYSIS COMPLETED

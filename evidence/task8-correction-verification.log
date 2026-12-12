@@ -1,0 +1,7 @@
+Maximum numerical difference: 2.220446049250313e-16
+PASS: Original input records unchanged
+PASS: All 12096 classifications unchanged
+PASS: Four-decimal scores unchanged
+PASS: All 309 original alerts preserved
+PASS: Full-precision threshold decisions verified
+DETERMINISTIC CLI CORRECTION: PASS

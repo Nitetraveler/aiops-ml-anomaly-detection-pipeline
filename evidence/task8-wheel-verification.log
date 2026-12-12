@@ -1,0 +1,23 @@
+PASS: Wheel archive integrity
+PASS: Wheel source matches: __init__.py
+PASS: Wheel source matches: data.py
+PASS: Wheel source matches: features.py
+PASS: Wheel source matches: model.py
+PASS: Wheel source matches: cli.py
+PASS: Deterministic CLI included
+
+========== RAW DEPENDENCY METADATA ==========
+'numpy ==1.26.4'
+'pandas ==2.2.2'
+'scikit-learn ==1.5.1'
+'joblib ==1.4.2'
+
+========== NORMALIZED DEPENDENCIES ==========
+numpy ==1.26.4
+pandas ==2.2.2
+scikit-learn ==1.5.1
+joblib ==1.4.2
+PASS: All four exact dependency pins
+PASS: Both console entry points
+PASS: Package version 0.1.0
+WHEEL BUILD ACCEPTANCE: PASS
