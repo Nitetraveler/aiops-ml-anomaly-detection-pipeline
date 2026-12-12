@@ -1,0 +1,67 @@
+========== TRAINING DATA ==========
+Normal training rows: 13426
+Excluded anomalous rows: 398
+Validation rows: 3456
+Test rows: 6912
+Input features: 27
+Trainable parameters: 1121
+
+========== TRAIN ALL 20 EPOCHS ==========
+epoch 01/20 train MSE 1.008566
+epoch 02/20 train MSE 0.916044
+epoch 03/20 train MSE 0.776742
+epoch 04/20 train MSE 0.692166
+epoch 05/20 train MSE 0.617099
+epoch 06/20 train MSE 0.548790
+epoch 07/20 train MSE 0.509168
+epoch 08/20 train MSE 0.487858
+epoch 09/20 train MSE 0.474269
+epoch 10/20 train MSE 0.463471
+epoch 11/20 train MSE 0.451762
+epoch 12/20 train MSE 0.440951
+epoch 13/20 train MSE 0.430965
+epoch 14/20 train MSE 0.425143
+epoch 15/20 train MSE 0.420587
+epoch 16/20 train MSE 0.417688
+epoch 17/20 train MSE 0.415187
+epoch 18/20 train MSE 0.413106
+epoch 19/20 train MSE 0.410745
+epoch 20/20 train MSE 0.409055
+
+========== AUTOENCODER THRESHOLD ==========
+Validation F1: 0.7474048442906575
+Threshold: 2.999037027359009
+
+========== FIT ISOLATIONFOREST ==========
+
+========== SAVE AUTOENCODER ARTIFACTS ==========
+
+Test period comparison:
+                     precision    recall        f1   roc_auc  average_precision
+autoencoder           0.566176  0.407407  0.473846  0.974011           0.487558
+isolation_forest      0.495495  0.582011  0.535280  0.952706           0.539449
+random_forest_tuned   1.000000  0.936508  0.967213  0.999584           0.993752
+AUTOENCODER TRAINING: PASS
+	Command being timed: "python -u scripts/autoencoder.py"
+	User time (seconds): 11.57
+	System time (seconds): 0.45
+	Percent of CPU this job got: 127%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:09.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 409396
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 28
+	Minor (reclaiming a frame) page faults: 75635
+	Voluntary context switches: 4163
+	Involuntary context switches: 4754
+	Swaps: 0
+	File system inputs: 7640
+	File system outputs: 1984
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

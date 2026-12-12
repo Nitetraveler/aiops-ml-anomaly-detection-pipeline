@@ -63,3 +63,37 @@ These results describe synthetic laboratory data
 and do not establish production performance.
 
 Task 3 acceptance: PASS.
+
+## Task 7 notes
+
+### Selecting normal training data
+
+When labels are unavailable, use periods without
+recorded incidents and filter obvious outliers.
+Absence of incident tickets does not guarantee
+that all observations are normal.
+
+### Monitoring reconstruction error
+
+Increasing reconstruction error can indicate
+changing operating conditions or anomalies.
+Investigate the cause before retraining on recent data.
+
+### Actual test-period comparison
+
+| Model | Precision | Recall | F1 | ROC-AUC | AP |
+|---|---:|---:|---:|---:|---:|
+| autoencoder | 0.566176 | 0.407407 | 0.473846 | 0.974011 | 0.487558 |
+| isolation_forest | 0.495495 | 0.582011 | 0.535280 | 0.952706 | 0.539449 |
+| random_forest_tuned | 1.000000 | 0.936508 | 0.967213 | 0.999584 | 0.993752 |
+
+Highest average precision: random_forest_tuned.
+
+Autoencoder exceeded IsolationForest in AP: No.
+
+Initial training MSE: 1.008566
+Final training MSE: 0.409055
+
+All three models use the same chronological test period.
+Their thresholds were selected using validation data.
+The results apply to synthetic laboratory data.

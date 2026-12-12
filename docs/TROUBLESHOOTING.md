@@ -536,3 +536,67 @@ Final result:
 13 passed, zero failed, zero skipped, zero errors.
 
 Status: Verified.
+
+## ML-007: CPU Autoencoder Reconstruction Model
+
+Classification: Deep-learning engineering control.
+
+Original laboratory source:
+Task 7, Step 1.
+
+Architecture:
+27 -> 16 -> 6 -> 16 -> 27.
+
+Responsible training operations:
+    normal = train["label"].to_numpy() == 0
+    loss = loss_fn(model(xb), xb)
+    loss.backward()
+    opt.step()
+
+The original 20 epochs, Adam optimizer, learning rate
+0.001 and batch size 256 were retained.
+
+Only 13426 normal training rows were used to fit the
+scaler and neural network. The 398 labelled anomalous
+training rows were excluded from reconstruction training.
+
+Autoencoder test ROC-AUC: 0.974011
+Autoencoder test F1: 0.473846
+Autoencoder test AP: 0.487558
+
+Additional engineering controls:
+- All 20 training losses recorded.
+- Preprocessing transformer and scaler persisted.
+- Eight checkpoint tensors verified.
+- Validation threshold independently reproduced.
+- All 6912 comparison predictions reproduced.
+- Original tuned RandomForest model preserved.
+
+Status: Verified.
+
+## DOC-003: Controlled Extension of Task 3 Notes
+
+Classification: Planned documentation change.
+
+Original laboratory source:
+Task 7, Step 2 - Reflect.
+
+The laboratory requires appending Task 7 reflections
+to reports/task3_notes.md.
+
+The original file was already protected by the Task 3
+SHA256 manifest.
+
+Resolution:
+Preserve the original notes byte-for-byte as
+reports/task3_notes.initial.md and retain the original
+digest with the updated manifest path.
+
+The original manifest is preserved privately.
+The extended notes are protected by the Task 7 manifest.
+
+Verification:
+The original notes match the preceding Git revision.
+All Task 3 and Task 7 checksums pass.
+
+Status: Verified planned change.

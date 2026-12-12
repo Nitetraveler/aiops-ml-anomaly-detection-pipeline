@@ -1,0 +1,53 @@
+========== ORIGINAL LAB ACCEPTANCE ==========
+PASS: All three comparison models
+PASS: Autoencoder ROC-AUC exceeds 0.7
+Autoencoder tensors: 8
+
+========== VERIFY TRAINING CONFIGURATION ==========
+PASS: Original training configuration preserved
+
+========== RELOAD PERSISTED AUTOENCODER ==========
+PASS: Validation-only threshold reproduced
+PASS: All autoencoder evaluation metrics reproduced
+
+========== VERIFY ISOLATIONFOREST COMPARISON ==========
+PASS: IsolationForest threshold and metrics reproduced
+
+========== VERIFY ORIGINAL RANDOMFOREST ==========
+PASS: Original tuned RandomForest results unchanged
+
+========== VERIFY SAVED TEST PREDICTIONS ==========
+PASS: All 6912 comparison predictions reproduced
+
+========== ACTUAL THREE-MODEL COMPARISON ==========
+autoencoder
+  precision: 0.566176
+  recall: 0.407407
+  f1: 0.473846
+  roc_auc: 0.974011
+  average_precision: 0.487558
+  threshold: 2.999037
+  n_alerts: 136.000000
+  n_positive: 189.000000
+isolation_forest
+  precision: 0.495495
+  recall: 0.582011
+  f1: 0.535280
+  roc_auc: 0.952706
+  average_precision: 0.539449
+  threshold: 0.492285
+  n_alerts: 222.000000
+  n_positive: 189.000000
+random_forest_tuned
+  precision: 1.000000
+  recall: 0.936508
+  f1: 0.967213
+  roc_auc: 0.999584
+  average_precision: 0.993752
+  threshold: 0.484922
+  n_alerts: 177.000000
+  n_positive: 189.000000
+
+Highest test average precision: random_forest_tuned
+Task 7 OK
+TASK 7 TECHNICAL ACCEPTANCE: PASS
