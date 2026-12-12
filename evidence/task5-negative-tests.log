@@ -1,0 +1,22 @@
+PASS: missing_timestamp rejected with exit code 2
+ERROR: input is missing required columns: ['timestamp']
+PASS: invalid_timestamp rejected with exit code 2
+/home/ubuntu/aiops-lab/metricsad-project/src/metricsad/cli.py:82: UserWarning: Could not infer format, so each element will be parsed individually, falling back to `dateutil`. To ensure parsing is consistent and as-expected, please specify a format.
+  df["timestamp"] = pd.to_datetime(
+ERROR: input contains invalid timestamps
+PASS: missing_metric rejected with exit code 2
+ERROR: input contains missing metric values
+PASS: nonnumeric_metric rejected with exit code 2
+ERROR: input contains nonnumeric or nonfinite metric values
+PASS: infinite_metric rejected with exit code 2
+ERROR: input contains nonnumeric or nonfinite metric values
+PASS: missing_host rejected with exit code 2
+ERROR: input contains missing host values
+PASS: empty_dataset rejected with exit code 2
+ERROR: input contains no metric records
+PASS: duplicate_observation rejected with exit code 2
+ERROR: duplicate host/timestamp records
+PASS: invalid_threshold rejected with exit code 2
+ERROR: threshold must be between 0 and 1
+PASS: 9/9 negative-input tests
+ADDITIONAL CLI VALIDATION: PASS

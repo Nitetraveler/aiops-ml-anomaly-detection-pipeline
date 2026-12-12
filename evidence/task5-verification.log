@@ -1,0 +1,33 @@
+========== ORIGINAL LAB ACCEPTANCE ==========
+PASS: Original laboratory acceptance criteria
+PASS: All original input records preserved
+PASS: Binary anomaly predictions
+
+========== VERIFY PERSISTED MODEL PREDICTIONS ==========
+PASS: All 12096 CLI scores reproduced
+PASS: All binary threshold decisions reproduced
+
+========== ACTUAL UNSEEN DATA PERFORMANCE ==========
+precision: 1.000000
+recall: 0.887931
+f1: 0.940639
+roc_auc: 0.999890
+average_precision: 0.996364
+threshold: 0.484922
+n_alerts: 309.000000
+n_positive: 348.000000
+True positives: 309
+False positives: 0
+False negatives: 39
+True negatives: 11748
+
+========== PER-HOST ALERT COUNTS ==========
+web-01: records=2016, actual=63, alerts=62
+web-02: records=2016, actual=46, alerts=34
+web-03: records=2016, actual=62, alerts=62
+web-04: records=2016, actual=68, alerts=64
+web-05: records=2016, actual=55, alerts=40
+web-06: records=2016, actual=54, alerts=47
+
+Task 5 OK
+TASK 5 TECHNICAL ACCEPTANCE: PASS

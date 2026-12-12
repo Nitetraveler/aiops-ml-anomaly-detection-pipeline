@@ -1,0 +1,26 @@
+{
+  "author": "Tariq Hussain",
+  "seed": 7,
+  "rows": 12096,
+  "hosts": 6,
+  "actual_anomalies": 348,
+  "anomaly_rate": 0.028769841269841268,
+  "metrics": {
+    "precision": 1.0,
+    "recall": 0.8879310344827587,
+    "f1": 0.9406392694063926,
+    "roc_auc": 0.9998896853071592,
+    "average_precision": 0.9963642664578184,
+    "threshold": 0.4849221645343265,
+    "n_alerts": 309,
+    "n_positive": 348
+  },
+  "confusion_matrix": {
+    "tn": 11748,
+    "fp": 0,
+    "fn": 39,
+    "tp": 309
+  },
+  "prediction_parity": true,
+  "acceptance": "PASS"
+}

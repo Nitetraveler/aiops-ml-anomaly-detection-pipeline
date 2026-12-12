@@ -322,3 +322,127 @@ Only trusted joblib artifacts should be loaded because
 pickle-based formats can execute code during loading.
 
 Status: Verified.
+
+## ML-006: Tuned and Default Threshold Comparison
+
+Classification: Experimental observation.
+
+Task 4 selected the validation-optimal threshold
+0.4849221645343265.
+
+The tuned threshold and default threshold of 0.5
+produced identical reported test metrics and alert counts.
+
+Threshold optimization was successful, but no improvement
+in measured test performance occurred in this experiment.
+
+Status: Verified experimental observation.
+
+## CLI-001: Missing Required Metric Column
+
+Classification: Intentional original laboratory failure.
+
+Original laboratory source:
+Task 5, Step 3.
+
+Responsible command:
+    cut -d, -f1-6 data/new_week.csv
+
+This deliberately removes the latency column.
+
+Responsible application operation:
+    if missing:
+        return 2
+
+Observed error:
+    ERROR: input is missing required columns: ['latency']
+
+Expected and observed application exit code: 2.
+
+Root cause:
+Required model input schema is incomplete.
+
+Resolution:
+Supply the original complete metrics CSV.
+
+Verification:
+The malformed input was rejected.
+No invalid scored output was created.
+
+Evidence:
+    evidence/task5-invalid-input.log
+
+Status: Intentional failure successfully verified.
+
+## PKG-002: Model Unpickling Requires Installed Package
+
+Classification: Intentional original laboratory failure.
+
+Original laboratory source:
+Task 5, Step 4.
+
+Responsible commands:
+    pip uninstall -y metricsad
+    joblib.load('models/model.joblib')
+
+Observed error:
+    ModuleNotFoundError: No module named 'metricsad'
+
+Expected and observed Python exit code: 1.
+
+Root cause:
+The persisted pipeline references the custom Python
+class metricsad.features.RollingFeatures.
+
+Joblib does not embed the complete class implementation.
+
+Resolution:
+Reinstall the metricsad package in editable mode using
+the verified dependency environment.
+
+Verification:
+- Package version 0.1.0 restored.
+- Original model loaded successfully.
+- Model checksum unchanged.
+- Dependency consistency passed.
+
+Evidence:
+    evidence/task5-unpickling-verification.log
+
+Status: Resolved and verified.
+
+## CLI-002: Enhanced Scoring Input Validation
+
+Classification: Additional engineering improvement.
+
+Original laboratory source:
+Task 5, Step 1.
+
+Additional controls:
+- Missing and invalid timestamps.
+- Empty input rejection.
+- Missing host rejection.
+- Nonnumeric and nonfinite metric rejection.
+- Duplicate host/timestamp rejection.
+- Threshold range validation.
+
+All nine additional negative-input tests passed.
+
+The original laboratory rounded probabilities to four
+decimal places before classification. This implementation
+retains full-precision probabilities so that rounding
+cannot alter borderline threshold decisions.
+
+All 12096 scores and binary classifications were
+independently reproduced from the persisted model.
+
+Actual new-week results:
+- Precision: 1.000000
+- Recall: 0.887931
+- F1: 0.940639
+- Average precision: 0.996364
+
+These results apply to unseen synthetic data and do
+not establish production performance.
+
+Status: Verified.
