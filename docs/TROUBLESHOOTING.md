@@ -201,3 +201,48 @@ This does not change feature values or meaningful
 verification results.
 
 Status: Applied.
+
+## ML-002: Time-Aware Baseline Model Evaluation
+
+Classification: Model evaluation engineering control.
+
+Original laboratory source:
+Task 3, Steps 1-3.
+
+Responsible operations:
+    iforest = build_iforest_pipeline().fit(X_tr)
+    rf = build_rf_pipeline().fit(X_tr, y_tr)
+
+IsolationForest is fitted without labels.
+RandomForest is fitted using training labels.
+
+Both models use 200 trees and two CPU jobs.
+Both use the leakage-controlled rolling transformer.
+
+The chronological validation set contains 3456 rows
+and 156 labelled anomalies.
+
+The test set remains unused during baseline evaluation.
+
+Original acceptance criteria:
+- RandomForest average precision greater than 0.5.
+- IsolationForest ROC-AUC greater than 0.65.
+
+Verification:
+Both original acceptance criteria passed.
+Actual metrics and feature importances were preserved.
+
+Evidence:
+    reports/baseline.json
+    reports/baseline-feature-importance.json
+    reports/task3_notes.md
+    evidence/task3-verification.log
+
+Additional engineering controls:
+- Verify all reported metrics are finite and bounded.
+- Preserve original raw training output privately.
+- Normalize whitespace in public evidence.
+- Record process resource utilization.
+- Record artifact checksums.
+
+Status: Verified.

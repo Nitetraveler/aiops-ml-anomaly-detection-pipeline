@@ -1,0 +1,31 @@
+========== ORIGINAL LAB ACCEPTANCE ==========
+PASS: RF average precision: 0.994303 > 0.5
+PASS: IF ROC-AUC: 0.967154 > 0.65
+
+========== METRIC VALIDITY ==========
+PASS: isolation_forest metric values valid
+PASS: random_forest metric values valid
+PASS: Original RF decision threshold preserved
+
+========== FEATURE IMPORTANCE ==========
+latency: 0.247612
+disk_io: 0.111469
+mem: 0.106857
+cpu: 0.097924
+latency_roll_mean: 0.061251
+mem_roll_std: 0.060667
+latency_roll_std: 0.047628
+latency_zscore: 0.032585
+PASS: All 27 feature importances verified
+
+========== BASELINE COMPARISON ==========
+precision: RF=0.993056, IF=0.596859, Difference=+0.396197
+recall: RF=0.916667, IF=0.730769, Difference=+0.185897
+f1: RF=0.953333, IF=0.657061, Difference=+0.296273
+roc_auc: RF=0.999718, IF=0.967154, Difference=+0.032564
+average_precision: RF=0.994303, IF=0.698848, Difference=+0.295455
+Highest validation AP: random_forest
+
+PASS: Analysis based on actual observed results
+Task 3 OK
+TASK 3 TECHNICAL ACCEPTANCE: PASS
