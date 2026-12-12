@@ -1,0 +1,17 @@
+PASS  T0 venv python 3.12
+PASS  T0 torch CPU build
+PASS  T1 package installed
+PASS  T1 dataset 24192 rows
+PASS  T2 27 features
+PASS  T3 baseline report
+PASS  T4 tuned model + metadata
+PASS  T4 plots exist
+PASS  T5 CLI scores new week
+PASS  T5 CLI rejects bad input
+PASS  T6 pytest all green
+PASS  T7 comparison + AE weights
+PASS  T8 HTML report with images
+PASS  T8 wheel built
+PASS  T8 git tag v0.1.0
+----
+passed: 15  failed: 0
