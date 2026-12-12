@@ -1,0 +1,25 @@
+========== VERIFY PSI MATHEMATICAL PROPERTIES ==========
+PASS: Identical distributions produce PSI zero
+PASS: Strong distribution shift detected
+PASS: Exact original gate boundary verified
+PASS: cpu statistical values valid
+PASS: mem statistical values valid
+PASS: disk_io statistical values valid
+PASS: net statistical values valid
+PASS: latency statistical values valid
+PASS: CPU drift exceeds original threshold
+PASS: Network drift exceeds original threshold
+PASS: Retraining-required decision
+
+========== ACTUAL ALERT RATE IMPACT ==========
+Undrifted alerts: 309
+Drifted alerts: 326
+Undrifted alert rate: 2.5546%
+Drifted alert rate: 2.6951%
+Alert rate change: +0.1405 percentage points
+Undrifted false positives: 0
+Drifted false positives: 5
+
+========== ORIGINAL CLEAN-GATE EXPECTATION ==========
+Undrifted retraining required: True
+DRIFT STATISTICS ACCEPTANCE: PASS

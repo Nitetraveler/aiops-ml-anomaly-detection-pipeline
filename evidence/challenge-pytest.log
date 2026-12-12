@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.2, pluggy-1.7.0 -- /home/ubuntu/aiops-lab/metricsad-project/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ubuntu/aiops-lab/metricsad-project
+configfile: pyproject.toml
+plugins: platformdirs-4.14.10
+collecting ... collected 6 items
+
+tests/test_drift.py::test_identical_distribution_psi PASSED              [ 16%]
+tests/test_drift.py::test_independent_stable_distribution PASSED         [ 33%]
+tests/test_drift.py::test_gate_exact_boundary PASSED                     [ 50%]
+tests/test_drift.py::test_original_undrifted_week_passes_gate XFAIL      [ 66%]
+tests/test_drift.py::test_actual_undrifted_distribution PASSED           [ 83%]
+tests/test_drift.py::test_drifted_week_fails_gate PASSED                 [100%]
+
+=========================== short test summary info ============================
+XFAIL tests/test_drift.py::test_original_undrifted_week_passes_gate - DRIFT-001: original seed-7 new_week.csv exceeds PSI 0.2 for memory, disk_io and net
+========================= 5 passed, 1 xfailed in 0.34s =========================

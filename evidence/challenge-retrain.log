@@ -1,0 +1,25 @@
+Fitting candidate on recent training data...
+Recent training rows: 6912
+Recent validation rows: 1728
+Recent test rows: 3456
+Candidate threshold: 0.4653048040605489
+           precision    recall        f1   roc_auc  average_precision  threshold  n_alerts  n_positive
+champion        0.99  0.933962  0.961165  0.999831           0.995482   0.484922     100.0       106.0
+candidate       1.00  0.924528  0.960784  0.999901           0.997115   0.465305      98.0       106.0
+RETRAINING CANDIDATE CREATED
+CHAMPION NOT REPLACED
+========== DRIFT METRICS ==========
+cpu: undrifted_PSI=0.128493, recent_PSI=0.820555, KS=0.292793, p=0
+mem: undrifted_PSI=0.326758, recent_PSI=0.021311, KS=0.052517, p=6.64717e-16
+disk_io: undrifted_PSI=0.353119, recent_PSI=0.369726, KS=0.249628, p=0
+net: undrifted_PSI=0.284418, recent_PSI=0.897185, KS=0.354291, p=0
+latency: undrifted_PSI=0.061572, recent_PSI=0.008804, KS=0.026445, p=0.000236816
+
+========== ALERT RATE COMPARISON ==========
+undrifted {"actual_anomalies": 348, "alert_rate": 0.02554563492063492, "alerts": 309, "false_negatives": 39, "false_positives": 0, "rows": 12096, "true_negatives": 11748, "true_positives": 309}
+recent {"actual_anomalies": 355, "alert_rate": 0.0269510582010582, "alerts": 326, "false_negatives": 34, "false_positives": 5, "rows": 12096, "true_negatives": 11736, "true_positives": 321}
+Undrifted gate: FAIL
+Drifted metrics: ['cpu', 'disk_io', 'net']
+Retraining required: True
+DRIFT REPORT WRITTEN: reports/drift-retrain.json
+Gate exit code: 1

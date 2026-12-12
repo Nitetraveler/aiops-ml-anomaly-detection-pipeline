@@ -1,0 +1,16 @@
+PASS: Original tuned hyperparameters retained
+PASS: Validation-only candidate threshold reproduced
+PASS: candidate 3456 predictions reproduced
+PASS: champion 3456 predictions reproduced
+
+========== ACTUAL HELD-OUT MODEL COMPARISON ==========
+precision: champion=0.990000, candidate=1.000000, change=+0.010000
+recall: champion=0.933962, candidate=0.924528, change=-0.009434
+f1: champion=0.961165, candidate=0.960784, change=-0.000381
+roc_auc: champion=0.999831, candidate=0.999901, change=+0.000070
+average_precision: champion=0.995482, candidate=0.997115, change=+0.001633
+n_alerts: champion=100.000000, candidate=98.000000, change=-2.000000
+PASS: Both models evaluated on identical held-out data
+PASS: Candidate stored separately
+PASS: No automatic promotion
+STRETCH RETRAINING ACCEPTANCE: PASS

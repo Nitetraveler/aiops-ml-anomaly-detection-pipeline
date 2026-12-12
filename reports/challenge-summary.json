@@ -1,0 +1,15 @@
+{
+  "author": "Tariq Hussain",
+  "psi_threshold": 0.2,
+  "drifted_gate_exit_code": 1,
+  "stable_control_gate_exit_code": 0,
+  "stable_control_type": "original_withheld_test_period",
+  "original_undrifted_expectation": "XFAIL",
+  "automated_tests_passed": 18,
+  "expected_failures": 1,
+  "unexpected_failures": 0,
+  "retraining_candidate_verified": true,
+  "champion_preserved": true,
+  "automatic_promotion": false,
+  "acceptance": "PASS_WITH_DOCUMENTED_LIMITATION"
+}

@@ -1,0 +1,4 @@
+.......x...........                                                      [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_drift.py::test_original_undrifted_week_passes_gate - DRIFT-001: original seed-7 new_week.csv exceeds PSI 0.2 for memory, disk_io and net
+18 passed, 1 xfailed in 0.73s

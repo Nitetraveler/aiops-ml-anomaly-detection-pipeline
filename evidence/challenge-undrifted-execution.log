@@ -1,0 +1,15 @@
+========== DRIFT METRICS ==========
+cpu: undrifted_PSI=0.128493, recent_PSI=0.128493, KS=0.102059, p=5.94621e-59
+mem: undrifted_PSI=0.326758, recent_PSI=0.326758, KS=0.204768, p=1.16084e-237
+disk_io: undrifted_PSI=0.353119, recent_PSI=0.353119, KS=0.245112, p=0
+net: undrifted_PSI=0.284418, recent_PSI=0.284418, KS=0.218440, p=9.35344e-271
+latency: undrifted_PSI=0.061572, recent_PSI=0.061572, KS=0.083995, p=4.83212e-40
+
+========== ALERT RATE COMPARISON ==========
+undrifted {"actual_anomalies": 348, "alert_rate": 0.02554563492063492, "alerts": 309, "false_negatives": 39, "false_positives": 0, "rows": 12096, "true_negatives": 11748, "true_positives": 309}
+recent {"actual_anomalies": 348, "alert_rate": 0.02554563492063492, "alerts": 309, "false_negatives": 39, "false_positives": 0, "rows": 12096, "true_negatives": 11748, "true_positives": 309}
+Undrifted gate: FAIL
+Drifted metrics: ['mem', 'disk_io', 'net']
+Retraining required: True
+DRIFT REPORT WRITTEN: reports/drift-undrifted.json
+Gate exit code: 1

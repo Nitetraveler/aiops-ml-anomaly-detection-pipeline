@@ -1,0 +1,8 @@
+Original withheld period PSI:
+cpu: 0.001229
+mem: 0.000543
+disk_io: 0.001803
+net: 0.001981
+latency: 0.001220
+Selected control: original_withheld_test_period
+PASS: Stable distribution control

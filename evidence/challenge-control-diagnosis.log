@@ -1,0 +1,104 @@
+========== RESPONSIBLE GENERATOR SOURCE ==========
+def generate(n_hosts=6, days=14, freq_min=5, anomaly_rate=0.03,
+             seed=42, start="2024-01-01"):
+    """Return per-host metrics with labelled anomaly episodes."""
+    rng = np.random.default_rng(seed)
+    for h in range(n_hosts):
+            rng.uniform(20, 40)
+            + rng.normal(0, 3, periods)
+            rng.uniform(40, 60)
+            + rng.normal(0, 1.5, periods)
+            rng.uniform(50, 150)
+            + rng.gamma(2.0, 5.0, periods)
+            rng.uniform(100, 300) * (1 + 0.4 * daily)
+            + rng.normal(0, 15, periods)
+            length = int(rng.integers(6, 24))
+            s = int(rng.integers(12, periods - length))
+            kind = rng.choice(["cpu", "mem", "io"])
+                cpu[s:e] += rng.uniform(35, 55)
+                disk[s:e] *= rng.uniform(3, 5)
+                extra_lat[s:e] += rng.uniform(30, 60)
+            + rng.normal(0, 2, periods)
+            "host": f"web-{h + 1:02d}",
+        ["timestamp", "host"],
+
+========== NORMAL-ROW HOST DISTRIBUTIONS ==========
+training_seed42
+           cpu     mem  disk_io      net  latency
+host
+web-01  35.371  49.611  126.545  103.537   30.594
+web-02  20.465  50.892  154.814  156.593   26.122
+web-03  35.622  46.332  134.079  100.751   30.637
+web-04  24.661  55.112  122.707  111.866   27.380
+web-05  21.893  55.957   87.696  273.288   26.570
+web-06  39.964  51.187   95.319  254.690   31.954
+new_week_seed7
+           cpu     mem  disk_io      net  latency
+host
+web-01  32.045  53.355  109.641  239.024   29.609
+web-02  37.570  46.866   63.967  297.476   31.237
+web-03  38.807  57.048  125.209  212.457   31.626
+web-04  25.576  45.034   70.280  103.810   27.744
+web-05  26.022  47.150  143.919  139.689   27.724
+web-06  38.097  43.575   99.073  227.461   31.415
+unmodified_seed99
+           cpu     mem  disk_io      net  latency
+host
+web-01  29.878  54.774   74.775  168.091   28.974
+web-02  40.048  48.380  112.634  111.741   32.047
+web-03  32.686  52.514   74.146  119.029   29.736
+web-04  35.970  48.581  110.439  147.406   30.818
+web-05  20.646  59.067  105.932  172.375   26.141
+web-06  24.328  49.238  153.963  119.752   27.324
+
+========== original_undrifted_seed7 ==========
+cpu: PSI=0.128493, KS=0.102059
+mem: PSI=0.326758, KS=0.204768
+disk_io: PSI=0.353119, KS=0.245112
+net: PSI=0.284418, KS=0.218440
+latency: PSI=0.061572, KS=0.083995
+Gate failed: True
+
+========== original_holdout_seed42 ==========
+cpu: PSI=0.001229, KS=0.012153
+mem: PSI=0.000543, KS=0.009549
+disk_io: PSI=0.001803, KS=0.009404
+net: PSI=0.001981, KS=0.012876
+latency: PSI=0.001220, KS=0.007812
+Gate failed: False
+
+========== unmodified_seed99 ==========
+cpu: PSI=0.027317, KS=0.040179
+mem: PSI=0.021311, KS=0.052517
+disk_io: PSI=0.369726, KS=0.249628
+net: PSI=1.265476, KS=0.168320
+latency: PSI=0.008804, KS=0.026445
+Gate failed: True
+
+========== drifted_seed99 ==========
+cpu: PSI=0.820555, KS=0.292793
+mem: PSI=0.021311, KS=0.052517
+disk_io: PSI=0.369726, KS=0.249628
+net: PSI=0.897185, KS=0.354291
+latency: PSI=0.008804, KS=0.026445
+Gate failed: True
+
+========== isolated_injected_shift ==========
+cpu: PSI=0.619432, KS=0.264550
+mem: PSI=0.000000, KS=0.000000
+disk_io: PSI=0.000000, KS=0.000000
+net: PSI=1.347007, KS=0.453125
+latency: PSI=0.000000, KS=0.000000
+Gate failed: True
+
+========== identical_reference_control ==========
+cpu: PSI=0.000000, KS=0.000000
+mem: PSI=0.000000, KS=0.000000
+disk_io: PSI=0.000000, KS=0.000000
+net: PSI=0.000000, KS=0.000000
+latency: PSI=0.000000, KS=0.000000
+Gate failed: False
+
+PASS: Identical-reference control
+PASS: Isolated deliberate shift detected
+CONTROL DIAGNOSIS: PASS

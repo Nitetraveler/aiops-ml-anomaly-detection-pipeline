@@ -1,0 +1,42 @@
+{
+  "author": "Tariq Hussain",
+  "candidate_version": "0.1.0-drift-candidate",
+  "best_params": {
+    "features__window": 24,
+    "clf__n_estimators": 300,
+    "clf__min_samples_leaf": 5,
+    "clf__max_depth": 8,
+    "clf__class_weight": "balanced_subsample"
+  },
+  "training_rows": 6912,
+  "validation_rows": 1728,
+  "test_rows": 3456,
+  "training_end": "2024-03-04 23:55:00",
+  "validation_start": "2024-03-05 00:00:00",
+  "validation_end": "2024-03-05 23:55:00",
+  "test_start": "2024-03-06 00:00:00",
+  "candidate_threshold": 0.4653048040605489,
+  "candidate_validation_f1": 1.0,
+  "champion": {
+    "precision": 0.99,
+    "recall": 0.9339622641509434,
+    "f1": 0.9611650485436893,
+    "roc_auc": 0.9998310335116868,
+    "average_precision": 0.9954818474170058,
+    "threshold": 0.4849221645343265,
+    "n_alerts": 100,
+    "n_positive": 106
+  },
+  "candidate": {
+    "precision": 1.0,
+    "recall": 0.9245283018867925,
+    "f1": 0.9607843137254902,
+    "roc_auc": 0.9999014362151507,
+    "average_precision": 0.997114598753537,
+    "threshold": 0.4653048040605489,
+    "n_alerts": 98,
+    "n_positive": 106
+  },
+  "automatic_promotion": false,
+  "champion_replaced": false
+}

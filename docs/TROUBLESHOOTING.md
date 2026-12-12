@@ -785,3 +785,105 @@ Verification:
 - Temporary virtual environment removed.
 
 Status: Verified.
+
+## DRIFT-001: Original Undrifted Gate Expectation Not Met
+
+Classification: Synthetic dataset expectation discrepancy.
+
+Original laboratory source:
+Challenge Extension, requirement 5.
+
+Responsible operations:
+    generate(days=7, seed=7, start="2024-02-01")
+    population_stability_index(reference, recent)
+    any(metric["psi"] > 0.2 for metric in results.values())
+
+Expected original undrifted exit code: 0.
+Actual original undrifted exit code: 1.
+
+Actual undrifted PSI:
+- CPU: 0.128493
+- Memory: 0.326758
+- Disk I/O: 0.353119
+- Network: 0.284418
+- Latency: 0.061572
+
+Memory, disk I/O and network exceed the threshold even
+without the deliberate CPU and network modifications.
+
+The independently seeded synthetic weeks have different
+empirical distributions. Different generator seeds and
+host baselines are possible contributors.
+
+Resolution:
+Retain the original datasets and PSI threshold of 0.2.
+Preserve the original laboratory assertion as a strict
+pytest expected failure rather than conceal the result.
+
+Additional stable control:
+    original_withheld_test_period
+
+Verified stable-control gate exit code: 0.
+Verified deliberately drifted gate exit code: 1.
+
+Final automated regression result:
+18 passed, 1 expected failure, zero unexpected failures.
+
+Status: Documented limitation; original clean-week
+expectation remains unmet.
+
+## DRIFT-002: Deliberate Distribution Shift Detection
+
+Classification: Verified challenge functionality.
+
+The prescribed seed-99 week was generated, CPU was
+increased by 10 and network throughput multiplied by 1.6.
+
+Actual drifted PSI:
+- CPU: 0.820555
+- Memory: 0.021311
+- Disk I/O: 0.369726
+- Network: 0.897185
+- Latency: 0.008804
+
+The drift gate returned the prescribed exit code 1.
+Alerts increased from 309 to 326.
+False positives increased from zero to five.
+
+Different generator seeds limit causal attribution
+of the alert-rate change to the deliberate shifts alone.
+
+Status: Verified.
+
+## ML-008: Controlled Retraining Stretch Challenge
+
+Classification: Verified additional engineering functionality.
+
+Responsible operation:
+    python scripts/drift_check.py --retrain
+
+The original tuned hyperparameters were retained.
+
+Chronological partitions:
+- Training: 6912 observations.
+- Validation: 1728 observations.
+- Test: 3456 observations.
+
+Both models were evaluated on identical held-out data.
+
+Champion F1: 0.961165.
+Candidate F1: 0.960784.
+
+Champion average precision: 0.995482.
+Candidate average precision: 0.997115.
+
+The candidate improved precision and average precision
+but slightly reduced recall and F1.
+
+Decision:
+Retain the original champion. No automatic promotion.
+
+Both sets of held-out predictions were independently
+reproduced. Original champion checksums remained unchanged.
+
+Status: Verified.

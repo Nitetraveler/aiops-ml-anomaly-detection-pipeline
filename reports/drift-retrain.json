@@ -1,0 +1,167 @@
+{
+  "author": "Tariq Hussain",
+  "reference_rows": 13824,
+  "psi_threshold": 0.2,
+  "requested_quantile_bins": 10,
+  "model_threshold": 0.4849221645343265,
+  "input": "data/drifted_week.csv",
+  "undrifted": {
+    "metrics": {
+      "cpu": {
+        "ks_statistic": 0.10205853174603174,
+        "ks_pvalue": 5.94620959312544e-59,
+        "psi": 0.12849323650195132,
+        "reference_mean": 30.05319878472222,
+        "recent_mean": 33.54644593253969,
+        "drift_detected": false
+      },
+      "mem": {
+        "ks_statistic": 0.20476810515873012,
+        "ks_pvalue": 1.1608408156362412e-237,
+        "psi": 0.3267579911361171,
+        "reference_mean": 51.64690465856482,
+        "recent_mean": 49.18762235449735,
+        "drift_detected": true
+      },
+      "disk_io": {
+        "ks_statistic": 0.2451120205026455,
+        "ks_pvalue": 0.0,
+        "psi": 0.3531189357196783,
+        "reference_mean": 124.44817853009259,
+        "recent_mean": 103.90782820767194,
+        "drift_detected": true
+      },
+      "net": {
+        "ks_statistic": 0.21843998015873017,
+        "ks_pvalue": 9.353443233386057e-271,
+        "psi": 0.2844178331241814,
+        "reference_mean": 166.3501005497685,
+        "recent_mean": 203.85189484126985,
+        "drift_detected": true
+      },
+      "latency": {
+        "ks_statistic": 0.08399470899470901,
+        "ks_pvalue": 4.832117102546712e-40,
+        "psi": 0.06157240269731045,
+        "reference_mean": 29.50453197337963,
+        "recent_mean": 30.23122933201058,
+        "drift_detected": false
+      }
+    },
+    "scoring": {
+      "rows": 12096,
+      "alerts": 309,
+      "alert_rate": 0.02554563492063492,
+      "actual_anomalies": 348,
+      "true_positives": 309,
+      "false_positives": 0,
+      "false_negatives": 39,
+      "true_negatives": 11748
+    },
+    "retraining_required": true
+  },
+  "recent": {
+    "metrics": {
+      "cpu": {
+        "ks_statistic": 0.29279307208994715,
+        "ks_pvalue": 0.0,
+        "psi": 0.8205553574434348,
+        "reference_mean": 30.05319878472222,
+        "recent_mean": 40.804284060846555,
+        "drift_detected": true
+      },
+      "mem": {
+        "ks_statistic": 0.05251736111111105,
+        "ks_pvalue": 6.647172954670107e-16,
+        "psi": 0.021311239663051304,
+        "reference_mean": 51.64690465856482,
+        "recent_mean": 52.44971064814814,
+        "drift_detected": false
+      },
+      "disk_io": {
+        "ks_statistic": 0.24962797619047622,
+        "ks_pvalue": 0.0,
+        "psi": 0.36972557200408074,
+        "reference_mean": 124.44817853009259,
+        "recent_mean": 108.36889798280423,
+        "drift_detected": true
+      },
+      "net": {
+        "ks_statistic": 0.35429067460317454,
+        "ks_pvalue": 0.0,
+        "psi": 0.897184780358255,
+        "reference_mean": 166.3501005497685,
+        "recent_mean": 223.72514285714288,
+        "drift_detected": true
+      },
+      "latency": {
+        "ks_statistic": 0.026444692460317457,
+        "ks_pvalue": 0.00023681594057454653,
+        "psi": 0.008804224739358877,
+        "reference_mean": 29.50453197337963,
+        "recent_mean": 29.63377149470899,
+        "drift_detected": false
+      }
+    },
+    "scoring": {
+      "rows": 12096,
+      "alerts": 326,
+      "alert_rate": 0.0269510582010582,
+      "actual_anomalies": 355,
+      "true_positives": 321,
+      "false_positives": 5,
+      "false_negatives": 34,
+      "true_negatives": 11736
+    }
+  },
+  "drifted_metrics": [
+    "cpu",
+    "disk_io",
+    "net"
+  ],
+  "alert_rate_difference": 0.0014054232804232812,
+  "retraining_required": true,
+  "gate_exit_code": 1,
+  "retraining": {
+    "author": "Tariq Hussain",
+    "candidate_version": "0.1.0-drift-candidate",
+    "best_params": {
+      "features__window": 24,
+      "clf__n_estimators": 300,
+      "clf__min_samples_leaf": 5,
+      "clf__max_depth": 8,
+      "clf__class_weight": "balanced_subsample"
+    },
+    "training_rows": 6912,
+    "validation_rows": 1728,
+    "test_rows": 3456,
+    "training_end": "2024-03-04 23:55:00",
+    "validation_start": "2024-03-05 00:00:00",
+    "validation_end": "2024-03-05 23:55:00",
+    "test_start": "2024-03-06 00:00:00",
+    "candidate_threshold": 0.4653048040605489,
+    "candidate_validation_f1": 1.0,
+    "champion": {
+      "precision": 0.99,
+      "recall": 0.9339622641509434,
+      "f1": 0.9611650485436893,
+      "roc_auc": 0.9998310335116868,
+      "average_precision": 0.9954818474170058,
+      "threshold": 0.4849221645343265,
+      "n_alerts": 100,
+      "n_positive": 106
+    },
+    "candidate": {
+      "precision": 1.0,
+      "recall": 0.9245283018867925,
+      "f1": 0.9607843137254902,
+      "roc_auc": 0.9999014362151507,
+      "average_precision": 0.997114598753537,
+      "threshold": 0.4653048040605489,
+      "n_alerts": 98,
+      "n_positive": 106
+    },
+    "automatic_promotion": false,
+    "champion_replaced": false
+  }
+}
