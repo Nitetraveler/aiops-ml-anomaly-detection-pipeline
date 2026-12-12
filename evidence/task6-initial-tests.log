@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.2, pluggy-1.7.0 -- /home/ubuntu/aiops-lab/metricsad-project/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ubuntu/aiops-lab/metricsad-project
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.10
+collecting ... collected 13 items
+
+tests/test_data.py::test_generate_is_deterministic PASSED                [  7%]
+tests/test_data.py::test_different_seed_changes_data PASSED              [ 15%]
+tests/test_data.py::test_schema_and_labels PASSED                        [ 23%]
+tests/test_data.py::test_time_split_is_chronological PASSED              [ 30%]
+tests/test_features.py::test_shape_and_finite PASSED                     [ 38%]
+tests/test_features.py::test_missing_column_raises PASSED                [ 46%]
+tests/test_features.py::test_no_lookahead_leakage PASSED                 [ 53%]
+tests/test_features.py::test_zscore_flags_spike PASSED                   [ 61%]
+tests/test_model.py::test_best_f1_threshold_perfect_scores PASSED        [ 69%]
+tests/test_model.py::test_evaluate_keys PASSED                           [ 76%]
+tests/test_model.py::test_pipeline_probabilities PASSED                  [ 84%]
+tests/test_model.py::test_cli_end_to_end PASSED                          [ 92%]
+tests/test_model.py::test_cli_rejects_missing_column PASSED              [100%]
+
+- generated xml file: /home/ubuntu/aiops-lab/metricsad-project/private/raw-evidence/task6-initial-junit.xml -
+============================== 13 passed in 0.47s ==============================

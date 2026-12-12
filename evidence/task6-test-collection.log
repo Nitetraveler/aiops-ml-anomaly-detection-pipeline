@@ -1,0 +1,15 @@
+tests/test_data.py::test_generate_is_deterministic
+tests/test_data.py::test_different_seed_changes_data
+tests/test_data.py::test_schema_and_labels
+tests/test_data.py::test_time_split_is_chronological
+tests/test_features.py::test_shape_and_finite
+tests/test_features.py::test_missing_column_raises
+tests/test_features.py::test_no_lookahead_leakage
+tests/test_features.py::test_zscore_flags_spike
+tests/test_model.py::test_best_f1_threshold_perfect_scores
+tests/test_model.py::test_evaluate_keys
+tests/test_model.py::test_pipeline_probabilities
+tests/test_model.py::test_cli_end_to_end
+tests/test_model.py::test_cli_rejects_missing_column
+
+13 tests collected in 0.03s

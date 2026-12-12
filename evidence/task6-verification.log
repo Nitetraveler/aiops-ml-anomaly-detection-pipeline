@@ -1,0 +1,19 @@
+PASS: test_generate_is_deterministic
+PASS: test_different_seed_changes_data
+PASS: test_schema_and_labels
+PASS: test_time_split_is_chronological
+PASS: test_shape_and_finite
+PASS: test_missing_column_raises
+PASS: test_no_lookahead_leakage
+PASS: test_zscore_flags_spike
+PASS: test_best_f1_threshold_perfect_scores
+PASS: test_evaluate_keys
+PASS: test_pipeline_probabilities
+PASS: test_cli_end_to_end
+PASS: test_cli_rejects_missing_column
+PASS: Four data tests
+PASS: Four feature tests
+PASS: Five model and CLI tests
+PASS: 13/13 automated tests
+Task 6 OK
+TASK 6 TECHNICAL ACCEPTANCE: PASS

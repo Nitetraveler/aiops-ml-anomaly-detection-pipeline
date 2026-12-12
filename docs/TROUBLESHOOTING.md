@@ -446,3 +446,93 @@ These results apply to unseen synthetic data and do
 not establish production performance.
 
 Status: Verified.
+
+## TEST-001: Intentional Look-Ahead Leakage Regression
+
+Classification: Intentional original laboratory failure.
+
+Original laboratory source:
+Task 6, Step 5 - Prove the leakage test works.
+
+Affected source:
+    src/metricsad/features.py
+
+Correct operation:
+    v.shift(1).rolling(w, min_periods=1).mean()
+
+Intentionally defective operation:
+    v.rolling(w, center=True, min_periods=1).mean()
+
+Responsible test:
+    test_no_lookahead_leakage
+
+Responsible assertion:
+    pd.testing.assert_frame_equal(
+        base.loc[earlier],
+        after.loc[earlier],
+    )
+
+Observed error:
+    AssertionError
+
+Expected and observed pytest failure exit code: 1.
+
+Root cause:
+A centered rolling window includes future observations.
+Changing a future measurement therefore changes earlier
+feature values, violating chronological causality.
+
+Impact:
+Such leakage can inflate offline evaluation performance
+and produce unrealistic real-time anomaly detection.
+
+Implementation adjustment:
+The original laboratory uses a single-line sed command.
+The project source uses multiline Python formatting,
+so a checked Python replacement was used instead.
+
+The intended fault was identical to the original exercise.
+
+Resolution:
+Restore the original transformer from a private backup.
+An exit trap protected source restoration during execution.
+
+Verification:
+- Intentional leakage test failed with exit code 1.
+- Restored leakage test passed with exit code 0.
+- Original transformer restored byte-for-byte.
+- Original Task 2 artifact checksums unchanged.
+- Complete restored test suite: 13/13 passed.
+- All previous task artifact checksums verified.
+
+Evidence:
+    evidence/task6-leakage-regression.log
+    evidence/task6-final-tests.log
+    reports/task6-test-summary.json
+
+Status: Intentional failure detected, resolved and verified.
+
+## TEST-002: Isolated Automated Testing
+
+Classification: Engineering quality control.
+
+Original laboratory source:
+Task 6, Steps 1-4.
+
+Test coverage categories:
+- Four data generation and chronological splitting tests.
+- Four feature engineering tests.
+- Five model evaluation and CLI tests.
+
+The shared trained_model fixture uses an independent
+20-tree RandomForest and temporary model files.
+
+The tuned 300-tree model was not overwritten.
+
+Raw pytest and JUnit evidence is preserved privately.
+Public evidence is normalized before Git staging.
+
+Final result:
+13 passed, zero failed, zero skipped, zero errors.
+
+Status: Verified.
