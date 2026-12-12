@@ -1,0 +1,59 @@
+========== FEATURE MATRIX ==========
+Input shape: (24192, 8)
+Output shape: (24192, 27)
+PASS: All 24192 records transformed
+PASS: Exactly 27 features generated
+
+========== FEATURE NAMES ==========
+01. cpu
+02. cpu_roll_mean
+03. cpu_roll_std
+04. cpu_zscore
+05. cpu_diff
+06. mem
+07. mem_roll_mean
+08. mem_roll_std
+09. mem_zscore
+10. mem_diff
+11. disk_io
+12. disk_io_roll_mean
+13. disk_io_roll_std
+14. disk_io_zscore
+15. disk_io_diff
+16. net
+17. net_roll_mean
+18. net_roll_std
+19. net_zscore
+20. net_diff
+21. latency
+22. latency_roll_mean
+23. latency_roll_std
+24. latency_zscore
+25. latency_diff
+26. hour_sin
+27. hour_cos
+PASS: All feature names unique
+
+========== DATA QUALITY ==========
+Missing values: 0
+PASS: No NaN or infinite feature values
+
+========== ORIGINAL ROW ORDER ==========
+PASS: All five raw metrics preserved in original order
+
+========== NORMAL VS ANOMALOUS Z-SCORES ==========
+       cpu_zscore  mem_zscore  disk_io_zscore  latency_zscore
+label
+0           0.786       0.746           0.726           0.737
+1           0.899       1.032           0.800           0.928
+PASS: Anomalous rows show elevated z-score medians
+
+========== Z-SCORE BOUNDS ==========
+PASS: All z-scores within clipping bounds
+
+========== CYCLIC TIME ENCODING ==========
+PASS: Cyclic features satisfy sin² + cos² = 1
+
+PASS: Feature summary saved
+PASS: Feature matrix saved locally
+TASK 2 FEATURE INSPECTION: PASS

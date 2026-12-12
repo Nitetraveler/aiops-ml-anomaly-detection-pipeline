@@ -1,0 +1,52 @@
+{
+  "author": "Tariq Hussain",
+  "rows": 24192,
+  "feature_count": 27,
+  "window_points": 12,
+  "window_minutes": 60,
+  "missing_values": 0,
+  "finite_values": true,
+  "feature_names": [
+    "cpu",
+    "cpu_roll_mean",
+    "cpu_roll_std",
+    "cpu_zscore",
+    "cpu_diff",
+    "mem",
+    "mem_roll_mean",
+    "mem_roll_std",
+    "mem_zscore",
+    "mem_diff",
+    "disk_io",
+    "disk_io_roll_mean",
+    "disk_io_roll_std",
+    "disk_io_zscore",
+    "disk_io_diff",
+    "net",
+    "net_roll_mean",
+    "net_roll_std",
+    "net_zscore",
+    "net_diff",
+    "latency",
+    "latency_roll_mean",
+    "latency_roll_std",
+    "latency_zscore",
+    "latency_diff",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "median_absolute_zscores": {
+    "0": {
+      "cpu_zscore": 0.786466963560866,
+      "mem_zscore": 0.7457951652946476,
+      "disk_io_zscore": 0.7262760167526013,
+      "latency_zscore": 0.7365560443284324
+    },
+    "1": {
+      "cpu_zscore": 0.8993601733934901,
+      "mem_zscore": 1.0318570447422493,
+      "disk_io_zscore": 0.7998690721865525,
+      "latency_zscore": 0.9278018646884981
+    }
+  }
+}

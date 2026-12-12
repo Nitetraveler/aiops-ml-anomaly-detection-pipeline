@@ -155,3 +155,49 @@ without changing their meaningful contents.
 Original laboratory algorithms were not modified.
 
 Status: Resolved and verified.
+
+## ML-001: Leakage Prevention in Rolling Features
+
+Classification: Feature engineering control.
+
+Original laboratory source:
+Task 2, Step 1, RollingFeatures transformer.
+
+Responsible operation:
+    v.shift(1).rolling(w, min_periods=1).mean()
+
+Historical rolling statistics exclude the current
+observation. The groupby operation isolates hosts.
+
+The three original programming exercises implement
+z-scores, previous-point differences and cyclic hours.
+
+Verification:
+- Original laboratory shape and row-order assertions.
+- Manual rolling mean and standard deviation comparison.
+- Future observation modification test.
+- Current observation exclusion test.
+- Cross-host isolation test.
+- First-observation default verification.
+
+Limitation:
+The transformer is stateless. Each independent batch
+starts a new rolling history. Production streaming
+requires explicit historical context management.
+
+Status: Verified for the tested scenarios.
+
+## DOC-002: Preventive Evidence Normalization
+
+Classification: Preventive quality improvement.
+
+Task 1 identified trailing whitespace in formatted
+pandas output, which caused Git exit code 2.
+
+Task 2 preserves the original raw output privately and
+normalizes trailing whitespace in the public evidence.
+
+This does not change feature values or meaningful
+verification results.
+
+Status: Applied.
