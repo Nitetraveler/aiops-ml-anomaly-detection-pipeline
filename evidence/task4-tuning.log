@@ -1,0 +1,68 @@
+========== HYPERPARAMETER SEARCH ==========
+Fitting 3 folds for each of 8 candidates, totalling 24 fits
+[CV] END clf__class_weight=None, clf__max_depth=None, clf__min_samples_leaf=5, clf__n_estimators=300, features__window=6; total time=   2.3s
+[CV] END clf__class_weight=None, clf__max_depth=None, clf__min_samples_leaf=5, clf__n_estimators=300, features__window=6; total time=   7.2s
+[CV] END clf__class_weight=None, clf__max_depth=None, clf__min_samples_leaf=5, clf__n_estimators=300, features__window=6; total time=  11.7s
+[CV] END clf__class_weight=None, clf__max_depth=None, clf__min_samples_leaf=1, clf__n_estimators=300, features__window=6; total time=   2.3s
+[CV] END clf__class_weight=None, clf__max_depth=None, clf__min_samples_leaf=1, clf__n_estimators=300, features__window=6; total time=   7.8s
+[CV] END clf__class_weight=None, clf__max_depth=None, clf__min_samples_leaf=1, clf__n_estimators=300, features__window=6; total time=  12.7s
+[CV] END clf__class_weight=balanced, clf__max_depth=16, clf__min_samples_leaf=3, clf__n_estimators=300, features__window=24; total time=   1.8s
+[CV] END clf__class_weight=balanced, clf__max_depth=16, clf__min_samples_leaf=3, clf__n_estimators=300, features__window=24; total time=   4.3s
+[CV] END clf__class_weight=balanced, clf__max_depth=16, clf__min_samples_leaf=3, clf__n_estimators=300, features__window=24; total time=   7.9s
+[CV] END clf__class_weight=balanced_subsample, clf__max_depth=16, clf__min_samples_leaf=3, clf__n_estimators=300, features__window=12; total time=   2.5s
+[CV] END clf__class_weight=balanced_subsample, clf__max_depth=16, clf__min_samples_leaf=3, clf__n_estimators=300, features__window=12; total time=   6.4s
+[CV] END clf__class_weight=balanced_subsample, clf__max_depth=16, clf__min_samples_leaf=3, clf__n_estimators=300, features__window=12; total time=   9.7s
+[CV] END clf__class_weight=balanced_subsample, clf__max_depth=16, clf__min_samples_leaf=5, clf__n_estimators=200, features__window=12; total time=   1.8s
+[CV] END clf__class_weight=balanced_subsample, clf__max_depth=16, clf__min_samples_leaf=5, clf__n_estimators=200, features__window=12; total time=   3.7s
+[CV] END clf__class_weight=balanced_subsample, clf__max_depth=16, clf__min_samples_leaf=5, clf__n_estimators=200, features__window=12; total time=   7.0s
+[CV] END clf__class_weight=balanced_subsample, clf__max_depth=None, clf__min_samples_leaf=3, clf__n_estimators=200, features__window=12; total time=   2.5s
+[CV] END clf__class_weight=balanced_subsample, clf__max_depth=None, clf__min_samples_leaf=3, clf__n_estimators=200, features__window=12; total time=   3.7s
+[CV] END clf__class_weight=balanced_subsample, clf__max_depth=None, clf__min_samples_leaf=3, clf__n_estimators=200, features__window=12; total time=   6.8s
+[CV] END clf__class_weight=balanced_subsample, clf__max_depth=8, clf__min_samples_leaf=5, clf__n_estimators=300, features__window=24; total time=   2.5s
+[CV] END clf__class_weight=balanced_subsample, clf__max_depth=8, clf__min_samples_leaf=5, clf__n_estimators=300, features__window=24; total time=   5.2s
+[CV] END clf__class_weight=balanced_subsample, clf__max_depth=8, clf__min_samples_leaf=5, clf__n_estimators=300, features__window=24; total time=   8.8s
+[CV] END clf__class_weight=balanced, clf__max_depth=16, clf__min_samples_leaf=3, clf__n_estimators=300, features__window=6; total time=   2.0s
+[CV] END clf__class_weight=balanced, clf__max_depth=16, clf__min_samples_leaf=3, clf__n_estimators=300, features__window=6; total time=   5.7s
+[CV] END clf__class_weight=balanced, clf__max_depth=16, clf__min_samples_leaf=3, clf__n_estimators=300, features__window=6; total time=   8.1s
+Best parameters: {'features__window': 24, 'clf__n_estimators': 300, 'clf__min_samples_leaf': 5, 'clf__max_depth': 8, 'clf__class_weight': 'balanced_subsample'}
+Best CV average precision: 0.977946
+PASS: All eight candidate results recorded
+Chosen threshold: 0.484922 (validation F1 0.963455)
+
+========== ACTUAL MODEL PERFORMANCE ==========
+          precision    recall        f1   roc_auc  average_precision  threshold  n_alerts  n_positive
+val@thr         1.0  0.929487  0.963455  0.996725           0.967719   0.484922     145.0       156.0
+test@thr        1.0  0.936508  0.967213  0.999584           0.993752   0.484922     177.0       189.0
+test@0.5        1.0  0.936508  0.967213  0.999584           0.993752   0.500000     177.0       189.0
+
+========== GENERATE PRECISION-RECALL PLOT ==========
+PASS: Test precision-recall plot generated
+
+========== GENERATE HOST TIMELINE ==========
+PASS: Host timeline generated
+PASS: Full test predictions saved
+saved models/model.joblib and models/model_meta.json
+TUNING EXECUTION: PASS
+	Command being timed: "python -u scripts/tune.py"
+	User time (seconds): 247.95
+	System time (seconds): 1.52
+	Percent of CPU this job got: 164%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:31.67
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 222340
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 71400
+	Voluntary context switches: 119618
+	Involuntary context switches: 150001
+	Swaps: 0
+	File system inputs: 2744
+	File system outputs: 2728
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

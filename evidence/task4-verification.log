@@ -1,0 +1,57 @@
+========== ORIGINAL LAB ACCEPTANCE ==========
+PASS: Persisted model size
+PASS: Operating threshold within valid range
+PASS: Test average precision exceeds 0.6
+PASS: All 27 feature names preserved
+PASS: Required scikit-learn version
+
+========== VERIFY ALL SEARCH CANDIDATES ==========
+Candidate 1: CV AP=0.943088, rank=8
+Candidate 2: CV AP=0.950287, rank=6
+Candidate 3: CV AP=0.976308, rank=2
+Candidate 4: CV AP=0.960592, rank=3
+Candidate 5: CV AP=0.951074, rank=5
+Candidate 6: CV AP=0.955719, rank=4
+Candidate 7: CV AP=0.977946, rank=1
+Candidate 8: CV AP=0.944334, rank=7
+PASS: Eight candidates and 24 CV scores verified
+PASS: Best CV result independently confirmed
+
+========== VERIFY PERSISTED MODEL ==========
+PASS: Saved model parameters match selected candidate
+
+========== VERIFY VALIDATION-ONLY THRESHOLD ==========
+PASS: Validation threshold independently reproduced
+
+========== VERIFY TEST METRIC REPRODUCIBILITY ==========
+PASS: Reproduced precision: 1.000000
+PASS: Reproduced recall: 0.936508
+PASS: Reproduced f1: 0.967213
+PASS: Reproduced roc_auc: 0.999584
+PASS: Reproduced average_precision: 0.993752
+PASS: Reproduced threshold: 0.484922
+PASS: Reproduced n_alerts: 177.000000
+PASS: Reproduced n_positive: 189.000000
+
+========== VERIFY SAVED PREDICTIONS ==========
+PASS: All 6912 saved predictions reproduced
+
+========== THRESHOLD COMPARISON ==========
+precision: default=1.000000, tuned=1.000000, difference=+0.000000
+recall: default=0.936508, tuned=0.936508, difference=+0.000000
+f1: default=0.967213, tuned=0.967213, difference=+0.000000
+average_precision: default=0.993752, tuned=0.993752, difference=+0.000000
+n_alerts: default=177.000000, tuned=177.000000, difference=+0.000000
+
+========== FINAL MODEL ACCEPTANCE ==========
+Best parameters: {'features__window': 24, 'clf__n_estimators': 300, 'clf__min_samples_leaf': 5, 'clf__max_depth': 8, 'clf__class_weight': 'balanced_subsample'}
+CV average precision: 0.9779457013756212
+Selected threshold: 0.4849221645343265
+Validation F1: 0.9634551495016611
+Test precision: 1.0
+Test recall: 0.9365079365079365
+Test F1: 0.9672131147540983
+Test ROC-AUC: 0.999584463663
+Test average precision: 0.9937516398399164
+Task 4 OK
+TASK 4 TECHNICAL ACCEPTANCE: PASS

@@ -246,3 +246,79 @@ Additional engineering controls:
 - Record artifact checksums.
 
 Status: Verified.
+
+## ML-003: Chronological Hyperparameter Search
+
+Classification: Model selection engineering control.
+
+Original laboratory source:
+Task 4, Steps 1-5.
+
+Responsible operations:
+    RandomizedSearchCV
+    TimeSeriesSplit(n_splits=3)
+    search.fit(X_tr, y_tr)
+
+Eight candidates and three folds were retained.
+The original search performed 24 cross-validation fits
+followed by a final refit of the selected estimator.
+
+Additional engineering controls:
+- Explicit timestamp separation checks.
+- Both classes verified in every CV partition.
+- error_score="raise" for failed candidate fits.
+- Complete candidate score preservation.
+- Independent persisted model verification.
+
+Best CV average precision: 0.977946
+
+Status: Verified.
+
+## ML-004: Validation-Only Decision Threshold
+
+Classification: Evaluation leakage prevention control.
+
+Original laboratory source:
+Task 4, PART 2.
+
+Responsible operation:
+    best_f1_threshold(y_val, val_scores)
+
+Selected threshold: 0.484922
+
+Validation F1: 0.963455
+Test F1: 0.967213
+Test average precision: 0.993752
+
+The operating threshold was selected using validation
+labels only. The separate test set was used for final
+evaluation, not for threshold selection.
+
+The default threshold of 0.5 was retained as a
+comparison operating point.
+
+A validation-optimal threshold is not guaranteed to
+outperform the default threshold on unseen data.
+
+Status: Verified.
+
+## ML-005: Model Persistence and Reproducibility
+
+Classification: Model lifecycle engineering control.
+
+Original laboratory source:
+Task 4, PART 3.
+
+Responsible operation:
+    joblib.dump(best, "models/model.joblib", compress=3)
+
+The trained pipeline and metadata were preserved locally.
+All 6912 test predictions were reproduced after reload.
+
+The model is tied to scikit-learn 1.5.1 and the
+metricsad custom transformer implementation.
+
+Only trusted joblib artifacts should be loaded because
+pickle-based formats can execute code during loading.
+
+Status: Verified.

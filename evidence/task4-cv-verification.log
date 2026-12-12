@@ -1,0 +1,10 @@
+Fold 1: train=3456, validation=3456, train positives=76, validation positives=60
+PASS: Fold 1 chronological separation
+Fold 2: train=6912, validation=3456, train positives=136, validation positives=67
+PASS: Fold 2 chronological separation
+Fold 3: train=10368, validation=3456, train positives=203, validation positives=195
+PASS: Fold 3 chronological separation
+PASS: All three chronological CV folds verified
+PASS: Both classes present in every CV partition
+PASS: Separate validation and test periods
+CV ACCEPTANCE: PASS

@@ -1,0 +1,5 @@
+PASS: reports/pr_curve.png (600, 500)
+PASS: PNG integrity verified
+PASS: reports/timeline_web-01.png (1200, 700)
+PASS: PNG integrity verified
+PLOT ACCEPTANCE: PASS
