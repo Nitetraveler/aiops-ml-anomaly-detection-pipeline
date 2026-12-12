@@ -1,0 +1,70 @@
+========== DATASET SCHEMA ==========
+timestamp    datetime64[ns]
+host                 object
+cpu                 float64
+mem                 float64
+disk_io             float64
+net                 float64
+latency             float64
+label                 int64
+dtype: object
+PASS: Expected column schema
+
+========== DATASET DIMENSIONS ==========
+PASS: Dataset shape: (24192, 8)
+PASS: Unique hosts: 6
+
+========== HOST DISTRIBUTION ==========
+host
+web-01    4032
+web-02    4032
+web-03    4032
+web-04    4032
+web-05    4032
+web-06    4032
+PASS: All six hosts contain 4032 rows
+
+========== DATA QUALITY ==========
+PASS: No missing values
+PASS: All metric values finite
+PASS: No duplicate host/timestamp pairs
+PASS: CPU and memory bounds
+PASS: Binary anomaly labels
+
+========== TIMESTAMP FREQUENCY ==========
+PASS: Five-minute interval verified for every host
+
+========== ANOMALY DISTRIBUTION ==========
+Normal records: 23449
+Anomaly records: 743
+Anomaly rate: 0.030713
+        sum    mean
+host
+web-01  117  0.0290
+web-02  129  0.0320
+web-03  117  0.0290
+web-04  109  0.0270
+web-05  139  0.0345
+web-06  132  0.0327
+PASS: Anomaly rate within required range
+
+========== NORMAL VS ANOMALOUS METRICS ==========
+         cpu    mem  disk_io     net  latency
+label
+0      29.74  51.53   120.27  166.80    28.91
+1      41.63  55.41   264.96  154.74    51.90
+
+========== CHRONOLOGICAL SPLIT ==========
+train rows: 13824 positives: 398 start: 2024-01-01 00:00:00 end: 2024-01-08 23:55:00
+validation rows: 3456 positives: 156 start: 2024-01-09 00:00:00 end: 2024-01-10 23:55:00
+test rows: 6912 positives: 189 start: 2024-01-11 00:00:00 end: 2024-01-14 23:55:00
+PASS: Exact chronological split sizes
+PASS: No train/validation/test temporal overlap
+PASS: Both classes present in every split
+
+========== DETERMINISTIC REGENERATION ==========
+PASS: Seed 42 reproduces identical dataset
+PASS: Different seed changes metrics
+
+Task 1 OK
+TASK 1 DATA ACCEPTANCE: PASS

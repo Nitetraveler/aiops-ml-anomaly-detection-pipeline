@@ -1,0 +1,157 @@
+# Troubleshooting and Engineering Decisions
+
+Author: Tariq Hussain
+
+## Purpose
+
+Record unexpected errors, intentional fault-injection
+exercises, observed symptoms, root causes, corrective
+actions and verification evidence throughout the lab.
+
+## ENV-001: Missing System Packages
+
+Classification: Initial environment prerequisite.
+
+The fresh Ubuntu 24.04.5 instance did not contain
+python3-pip, python3-venv, tree or GitHub CLI.
+
+Resolution:
+Install the required packages using Ubuntu APT.
+
+Verification:
+All 15 pinned Python package versions and all
+computational environment smoke tests passed.
+
+Status: Resolved.
+
+## ENV-002: Limited Memory and No Initial Swap
+
+Classification: Proactive resource management.
+
+The instance has two vCPUs and 3.7 GiB of RAM.
+No swap was initially configured.
+
+Resolution:
+Create a temporary 4 GiB swap file at
+/swapfile-metricsad without modifying /etc/fstab.
+
+Limit numerical library thread counts to two.
+
+Verification:
+Temporary swap active and computational tests passed.
+
+Cleanup:
+Remove the temporary swap after all tasks complete.
+
+Status: Verified.
+
+## ENV-003: Provider Environment Preservation
+
+Classification: Engineering decision.
+
+Ubuntu 24.04.5 and Python 3.12.3 retained.
+Provider services and the additional NVMe disk
+were not modified.
+
+Project-specific environment settings were placed
+in env.sh rather than the global shell profile.
+
+Verification:
+Provider DCV service remained active.
+
+Status: Verified.
+
+## ENV-004: Reproducible Dependency Installation
+
+Classification: Engineering decision.
+
+All 15 required package versions were verified.
+CPU-only PyTorch was used without CUDA libraries.
+
+The environment dependency consistency check passed.
+A complete installed dependency lock was recorded.
+
+Verification:
+evidence/environment-verification.log
+
+Status: Verified.
+
+## PKG-001: Controlled Editable Installation
+
+Classification: Engineering decision.
+
+Editable package installation uses the existing
+verified setuptools version without build isolation.
+
+Git author attribution is Tariq Hussain.
+Git email is a local placeholder pending publication
+identity configuration.
+
+The metricsad-score entry point is defined in
+pyproject.toml but is implemented later in Task 5.
+
+Status: Expected staged implementation.
+
+## DOC-001: Trailing Whitespace in Pandas Evidence
+
+Classification: Unexpected documentation quality error.
+
+Affected stage:
+Task 1.6 - Git commit preparation.
+
+Observed exit codes:
+- Task 1.4: 0
+- Task 1.5: 0
+- Task 1.6: 2
+
+Affected file:
+    evidence/task1-verification.log
+
+Observed errors:
+    Line 42: trailing whitespace after host
+    Line 53: trailing whitespace after label
+
+Original laboratory source:
+Task 1, Step 5 - Explore the data with pandas.
+
+Responsible output operations:
+Pandas groupby aggregation and formatted DataFrame printing.
+
+Failing verification command:
+    git diff --cached --check
+
+Root cause:
+Pandas formatted table output contains trailing spaces
+on some index heading lines.
+
+The tee command preserved these spaces in the evidence
+file. The additional Git whitespace quality check
+detected them and returned exit code 2.
+
+Strict Bash error handling stopped execution before
+the Git commit.
+
+Impact:
+Git commit preparation was blocked.
+No application, dataset or dependency failure occurred.
+
+Resolution:
+- Preserve the original raw evidence privately.
+- Remove trailing whitespace from public evidence.
+- Restage the corrected verification log.
+- Repeat Git whitespace validation.
+
+Verification:
+Dataset SHA256 checksum unchanged.
+All 24192 records preserved.
+All 743 anomaly labels preserved.
+Task 1 acceptance remained successful.
+Git whitespace verification passed.
+
+Prevention:
+Normalize formatted evidence logs before Git staging
+without changing their meaningful contents.
+
+Original laboratory algorithms were not modified.
+
+Status: Resolved and verified.
