@@ -1,0 +1,34 @@
+PASS: 01_project_overview.png
+PASS: 02_dataset_composition.png
+PASS: 03_host_observations.png
+PASS: 04_host_anomalies.png
+PASS: 05_chronological_split.png
+PASS: 06_cpu_timeline.png
+PASS: 07_partition_anomaly_rates.png
+PASS: 08_feature_inventory.png
+PASS: 09_rolling_features.png
+PASS: 10_baseline_f1.png
+PASS: 11_baseline_average_precision.png
+PASS: 12_feature_importance.png
+PASS: 13_cross_validation.png
+PASS: 14_selected_hyperparameters.png
+PASS: 15_champion_performance.png
+PASS: 16_champion_confusion_matrix.png
+PASS: 17_precision_recall_curve.png
+PASS: 18_verified_anomaly_timeline.png
+PASS: 19_new_week_alerts.png
+PASS: 20_new_week_confusion_matrix.png
+PASS: 21_automated_testing.png
+PASS: 22_autoencoder_learning.png
+PASS: 23_model_comparison_f1.png
+PASS: 24_model_comparison_average_precision.png
+PASS: 25_model_comparison_roc_auc.png
+PASS: 26_deployment_reproducibility.png
+PASS: 27_population_stability_index.png
+PASS: 28_kolmogorov_smirnov.png
+PASS: 29_drift_alert_impact.png
+PASS: 30_controlled_retraining.png
+PASS: All 30 unique images verified
+PASS: All resolutions 1600 x 900
+PASS: All author metadata verified
+PORTFOLIO ACCEPTANCE: PASS

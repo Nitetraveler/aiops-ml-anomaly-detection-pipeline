@@ -1,0 +1,219 @@
+{
+  "author": "Tariq Hussain",
+  "graphics": 30,
+  "unique_graphics": 30,
+  "total_bytes": 2336457,
+  "manifest": [
+    {
+      "filename": "01_project_overview.png",
+      "sha256": "ddbb8a6f23bd10a5e704cfcecdb8a0e219f3b7467a2026753f6b4fcf8e2fca2a",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "02_dataset_composition.png",
+      "sha256": "a1adbbb27513e45961583986ec7feab1cbc05942d1ac4c4e587f865099a25db0",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "03_host_observations.png",
+      "sha256": "965ee4afaa7d1c0f289255c561321166a6f940ee6c5cfa939283906739a8a3c6",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "04_host_anomalies.png",
+      "sha256": "36a37c4266094aa1b943a2495b7b70fb9d708a650e0607c6f2d23fc82f133b70",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "05_chronological_split.png",
+      "sha256": "1b048202da3fc61ba569b829e31cb2900cafe05d836bd979263bb5c585f87b3b",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "06_cpu_timeline.png",
+      "sha256": "f2a76d2c6e67a1082101db65da7eea504de44c8328b4a2cd7069228d578788a3",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "07_partition_anomaly_rates.png",
+      "sha256": "1b7c4db61e576fc6c8804a4c6ff898075daa58e4797845f607995f77eb08eb2a",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "08_feature_inventory.png",
+      "sha256": "2b4e143c399d6293ef5eef0fff456ff5e9125053a2cb8e5813c79a90af5229cd",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "09_rolling_features.png",
+      "sha256": "a4941a2e39ae001af4bb257453e11e838497aa6dc1cadcff91175fceaff8b9c0",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "10_baseline_f1.png",
+      "sha256": "7ff11c82daffa8d79e1f2259a44b58a70f9d53e721c4dfd59fc45ec7cd78f84f",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "11_baseline_average_precision.png",
+      "sha256": "657aab9ae18a3f4b195f0f4620bddb8ecc2545c71cd93559e1e8f0fe09954d6b",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "12_feature_importance.png",
+      "sha256": "c1df9df5877dd9bea16450080236c9489b2325da1760e61ee9ecd449205f7e04",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "13_cross_validation.png",
+      "sha256": "39c496c3e56782ca50e8c6dc08d8bbe638df26d5181e8dbd0813ba87840f099d",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "14_selected_hyperparameters.png",
+      "sha256": "681f0aa57a377e1bf12d646e0842eb14cd16f2eac96468402025dc6caed4a6d3",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "15_champion_performance.png",
+      "sha256": "c64575cc411030f2cfee330345837d8c5a6f9a920a7048f1009926d3b49cb24b",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "16_champion_confusion_matrix.png",
+      "sha256": "bdf1771866bd5410c081e61b88847bb4bf921dfe00b920da0ed0c4b513eeb24e",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "17_precision_recall_curve.png",
+      "sha256": "f12b76026b4d4370cb5c2caadf3c3a9e951739e763bd276f8e753e26f011babe",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "18_verified_anomaly_timeline.png",
+      "sha256": "d86d36ee03bd227ee6f447ae82640c35a7c41aa2d537d7aaf6198014912a020f",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "19_new_week_alerts.png",
+      "sha256": "fd545db4e16955e636432f15a8fb19479e24de85e370425347d8db8d82b37464",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "20_new_week_confusion_matrix.png",
+      "sha256": "e7acc9ac9070c191e06726f5a4d2cc7aca900eeff50c89b30dfd6c6e714f2baa",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "21_automated_testing.png",
+      "sha256": "d4f4cd9749b7112e375cc9e1eb2bbcc9bff0f16e678c1021426f2d33d7f69025",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "22_autoencoder_learning.png",
+      "sha256": "0cfdb63e3e25431e3ca69635e1ec85231831cee8fc4784d35b48184704d65da5",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "23_model_comparison_f1.png",
+      "sha256": "3b321562ff81d2b6b8e2ed874a04a1539c733db87cef3974e935716370be7755",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "24_model_comparison_average_precision.png",
+      "sha256": "7497a7054c3b96eba76a9ef7cdb3c93eb414286eed2167a38dd29fc298c79725",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "25_model_comparison_roc_auc.png",
+      "sha256": "fd564337369620070de55234d81f78c9914991ea5d49a95b1d36ef878667092e",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "26_deployment_reproducibility.png",
+      "sha256": "3eae208ef2fc68e77be3119a48f555d967f912c86f27c511de42a40c0e119982",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "27_population_stability_index.png",
+      "sha256": "3f6e2cf0aacd6414efa865b01793d7a68e8528b869fa961914e6ed32022b0276",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "28_kolmogorov_smirnov.png",
+      "sha256": "df68a6024ac5a8320c4b19b66d571b2d966786286cd651ec774e8aec743de189",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "29_drift_alert_impact.png",
+      "sha256": "91f98a3be383d27f7cb431a23cb435e65950c0b085560ea3771a29df4ec4a60b",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    },
+    {
+      "filename": "30_controlled_retraining.png",
+      "sha256": "1f2e9b9b608c7e88d61876d9d1bde6b578452149ce029b4ccd11a6bdd031cd8f",
+      "width": 1600,
+      "height": 900,
+      "author": "Tariq Hussain"
+    }
+  ],
+  "acceptance": "PASS"
+}
